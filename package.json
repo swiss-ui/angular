@@ -1,0 +1,67 @@
+{
+  "name": "@swiss-ui/angular",
+  "version": "0.1.0",
+  "description": "Angular components for Swiss UI design system",
+  "license": "AGPL-3.0-only",
+  "author": "AnmiTaliDev <anmitalidev@nuros.org>",
+  "scripts": {
+    "build": "ng build swiss-ui",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "ng lint"
+  },
+  "peerDependencies": {
+    "@angular/animations": ">=17.0.0",
+    "@angular/common": ">=17.0.0",
+    "@angular/core": ">=17.0.0",
+    "@angular/forms": ">=17.0.0",
+    "@swiss-ui/icons": "*",
+    "@swiss-ui/tokens": "*",
+    "@swiss-ui/utils": "*"
+  },
+  "devDependencies": {
+    "@angular-builders/jest": "^17.0.0",
+    "@angular-devkit/build-angular": "^17.0.0",
+    "@angular/cli": "^17.0.0",
+    "@angular/compiler": "^17.0.0",
+    "@angular/compiler-cli": "^17.0.0",
+    "@angular/platform-browser": "^17.0.0",
+    "@angular/platform-browser-dynamic": "^17.0.0",
+    "@testing-library/angular": "^16.0.0",
+    "@testing-library/user-event": "^14.0.0",
+    "@types/jest": "^29.0.0",
+    "jest": "^29.0.0",
+    "jest-environment-jsdom": "^29.0.0",
+    "ng-packagr": "^17.0.0",
+    "ts-jest": "^29.0.0",
+    "typescript": "^5.2.0",
+    "zone.js": "^0.14.0"
+  },
+  "jest": {
+    "preset": "jest-preset-angular",
+    "setupFilesAfterFramework": [
+      "<rootDir>/setup-jest.ts"
+    ],
+    "testEnvironment": "jsdom",
+    "transform": {
+      "^.+\\.(ts|js|mjs|html|svg)$": [
+        "jest-preset-angular",
+        {
+          "tsconfig": "<rootDir>/tsconfig.spec.json",
+          "stringifyContentPathRegex": "\\.(html|svg)$"
+        }
+      ]
+    },
+    "moduleNameMapper": {
+      "@swiss-ui/tokens": "<rootDir>/__mocks__/@swiss-ui/tokens.ts",
+      "@swiss-ui/utils": "<rootDir>/__mocks__/@swiss-ui/utils.ts",
+      "@swiss-ui/icons": "<rootDir>/__mocks__/@swiss-ui/icons.ts"
+    },
+    "collectCoverageFrom": [
+      "projects/swiss-ui/src/**/*.ts",
+      "!projects/swiss-ui/src/**/*.spec.ts",
+      "!projects/swiss-ui/src/public-api.ts"
+    ]
+  }
+}
